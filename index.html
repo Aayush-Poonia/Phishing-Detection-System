@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Phishing Detection System</title>
+
+<style>
+
+/* Page background and font */
+body{
+    font-family: Arial, sans-serif;
+    background:#0b1f3a;
+    color:white;
+    margin:0;
+}
+
+/* Main box in center */
+.container{
+    width:90%;
+    max-width:600px;
+    margin:50px auto;
+    background:#112b52;
+    padding:30px;
+    border-radius:10px;
+}
+
+/* Input area */
+textarea{
+    width:100%;
+    height:120px;
+    padding:10px;
+    font-size:16px;
+    border-radius:5px;
+    resize:none;
+}
+
+/* Analyze button */
+button{
+    width:100%;
+    margin-top:15px;
+    padding:12px;
+    background:#00b894;
+    color:white;
+    border:none;
+    font-size:18px;
+    cursor:pointer;
+}
+
+/* Result box */
+#result{
+    margin-top:20px;
+    padding:15px;
+    background:#1e3c72;
+    border-radius:5px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Phishing Detection System</h1>
+
+<textarea id="inputText" placeholder="Enter URL or Email text here..."></textarea>
+
+<button onclick="checkPhishing()">Analyze</button>
+
+<div id="result">Result will appear here...</div>
+
+</div>
+
+<script>
+
+function checkPhishing(){
+
+    /* Gets user input and converts into lowercase
+       so LOGIN, Login, login all become same */
+    let text = document.getElementById("inputText").value.toLowerCase();
+
+    let score = 0;      // stores phishing risk points
+    let reasons = [];   // stores why it is suspicious
+
+
+    /* If suspicious words found,
+       increase score and save reason */
+
+    if(text.includes("login")){
+        score += 20;
+        reasons.push("Contains word: login");
+    }
+
+    if(text.includes("verify")){
+        score += 20;
+        reasons.push("Contains word: verify");
+    }
+
+    if(text.includes("bank")){
+        score += 20;
+        reasons.push("Contains word: bank");
+    }
+
+    if(text.includes("free")){
+        score += 15;
+        reasons.push("Contains word: free");
+    }
+
+    if(text.includes("urgent")){
+        score += 15;
+        reasons.push("Contains word: urgent");
+    }
+
+
+    /* If URL starts with http://
+       means not secure (https better) */
+    if(text.startsWith("http://")){
+        score += 20;
+        reasons.push("Uses insecure HTTP");
+    }
+
+
+    /* Very long URLs are often suspicious */
+    if(text.length > 50){
+        score += 10;
+        reasons.push("Very long text/URL");
+    }
+
+
+    /* Final decision based on score */
+    let status = "";
+
+    if(score >= 50){
+        status = "⚠ Suspicious";
+    }else{
+        status = "✅ Safe";
+    }
+
+
+    /* Display result dynamically */
+    document.getElementById("result").innerHTML =
+    "<b>Status:</b> " + status + "<br>" +
+    "<b>Risk Score:</b> " + score + "<br>" +
+    "<b>Reasons:</b><br>" + reasons.join("<br>");
+}
+
+</script>
+
+</body>
+</html>
